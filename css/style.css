@@ -209,7 +209,7 @@ a {
 }
 
 .contact-card.is-highlight {
-  animation: contactPulse 1.4s ease;
+  animation: contactPulse 1.4s ease 3;
 }
 
 .mega-grid {

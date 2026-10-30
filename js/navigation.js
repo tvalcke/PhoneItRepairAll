@@ -70,7 +70,7 @@ const triggerContactHighlight = () => {
 
   window.setTimeout(() => {
     contactCard.classList.remove('is-highlight');
-  }, 1400);
+  }, 4200);
 };
 
 document.querySelectorAll('a[href="#contact"]').forEach((link) => {
