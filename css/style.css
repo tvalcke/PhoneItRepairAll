@@ -1013,12 +1013,16 @@ iframe {
 }
 
 .screen-runner.is-running {
-  animation: screen-run 6s linear forwards;
+  animation: screen-run 6s linear infinite alternate;
+}
+
+.screen-runner--fawn.is-running {
+  animation-direction: alternate;
 }
 
 .screen-runner--hen.is-running {
   animation-delay: 0.35s;
-  animation-iteration-count: infinite;
+  animation-direction: alternate-reverse;
 }
 
 @keyframes screen-run {
