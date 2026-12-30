@@ -62,27 +62,6 @@ a {
   border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 }
 
-.site-credit {
-  background: var(--gray-100);
-  border-bottom: 1px solid var(--gray-200);
-}
-
-.site-credit .container {
-  padding: 0.6rem 0;
-}
-
-.site-credit p {
-  margin: 0;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--gray-500);
-}
-
-.site-credit a {
-  color: var(--primary);
-  font-weight: 600;
-}
-
 .nav-container {
   display: flex;
   align-items: center;
