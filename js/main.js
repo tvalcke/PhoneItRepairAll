@@ -137,6 +137,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const markup = 'PHNlY3Rpb24gY2xhc3M9Im5vdGljZS1wYW5lbCIgcm9sZT0iZGlhbG9nIiBhcmlhLW1vZGFsPSJ0cnVlIiBhcmlhLWxhYmVsbGVkYnk9Im5vdGljZS1oZWFkaW5nIj4KICA8aDIgaWQ9Im5vdGljZS1oZWFkaW5nIj5ZbyBZYW5uaWNrIPCfkYs8L2gyPgogIDxwPlNhbHV0IGJpY2hlLCDDp2EgdmEgPyBU4oCZZXMgw6AgbGEgc2FsbGUgYXVqb3VyZOKAmWh1aSA/IE5vbiA/IERlbWFpbiBhbG9ycyA/IE91IHNhbWVkaSA/IEFsbGV6IHLDqXBvbmRzLCB0dSBmYWlzIGxhIGd1ZXVsZSBvdSBxdW9pID8gVOKAmWVzIGbDomNow6kgcXVlIGplIHRlIHBhcmxlID8gQm9uIGFsbGV6LCBqZSB0ZSBsYWlzc2UsIGrigJlhaSBkZXMgdHJ1Y3Mgw6AgZmFpcmUgZGUgbW9uIGPDtHTDqS4gTWVyY2kgcG91ciBsZSBzaXRlIGhlaW4uPC9wPgogIDxidXR0b24gY2xhc3M9Im5vdGljZS1hY3Rpb24iIHR5cGU9ImJ1dHRvbiI+T2sgauKAmWFpIGNvbXByaXMsIGplIHN1aXMgbG91cmQ8L2J1dHRvbj4KPC9zZWN0aW9uPg==';
       const bytes = Uint8Array.from(atob(markup), (character) => character.charCodeAt(0));
       layer.innerHTML = new TextDecoder().decode(bytes);
+
+      const createRunner = (src, variation) => {
+        const runner = document.createElement('img');
+        runner.className = `screen-runner ${variation}`;
+        runner.src = src;
+        runner.alt = '';
+        runner.setAttribute('aria-hidden', 'true');
+        runner.draggable = false;
+        layer.appendChild(runner);
+      };
+
+      createRunner('assets/images/biche.png', 'screen-runner--fawn');
+      createRunner('assets/images/poule.png', 'screen-runner--hen');
+
       layer.querySelector('.notice-action').addEventListener('click', dismissLayer);
       layer.addEventListener('click', (event) => {
         if (event.target === layer) {
@@ -150,6 +164,11 @@ document.addEventListener('DOMContentLoaded', () => {
     previousOverflow = document.body.style.overflow;
     layer.hidden = false;
     document.body.style.overflow = 'hidden';
+    layer.querySelectorAll('.screen-runner').forEach((runner) => {
+      runner.classList.remove('is-running');
+      void runner.offsetWidth;
+      runner.classList.add('is-running');
+    });
     layer.querySelector('.notice-action').focus();
   };
 
