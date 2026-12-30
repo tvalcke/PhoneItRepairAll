@@ -104,4 +104,72 @@ document.addEventListener('DOMContentLoaded', () => {
     syncCardHeights();
     window.addEventListener('load', syncCardHeights);
   }
+
+  const target = String.fromCharCode(98, 105, 99, 104, 101);
+  let buffer = '';
+  let layer;
+  let previousFocus;
+  let previousOverflow;
+
+  const dismissLayer = () => {
+    if (!layer || layer.hidden) {
+      return;
+    }
+
+    layer.hidden = true;
+    document.body.style.overflow = previousOverflow;
+
+    if (previousFocus instanceof HTMLElement) {
+      previousFocus.focus();
+    }
+  };
+
+  const showLayer = () => {
+    if (layer && !layer.hidden) {
+      return;
+    }
+
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'screen-shade';
+      layer.hidden = true;
+
+      const markup = 'PHNlY3Rpb24gY2xhc3M9Im5vdGljZS1wYW5lbCIgcm9sZT0iZGlhbG9nIiBhcmlhLW1vZGFsPSJ0cnVlIiBhcmlhLWxhYmVsbGVkYnk9Im5vdGljZS1oZWFkaW5nIj4KICA8aDIgaWQ9Im5vdGljZS1oZWFkaW5nIj5ZbyBZYW5uaWNrIPCfkYs8L2gyPgogIDxwPlNhbHV0IGJpY2hlLCDDp2EgdmEgPyBU4oCZZXMgw6AgbGEgc2FsbGUgYXVqb3VyZOKAmWh1aSA/IE5vbiA/IERlbWFpbiBhbG9ycyA/IE91IHNhbWVkaSA/IEFsbGV6IHLDqXBvbmRzLCB0dSBmYWlzIGxhIGd1ZXVsZSBvdSBxdW9pID8gVOKAmWVzIGbDomNow6kgcXVlIGplIHRlIHBhcmxlID8gQm9uIGFsbGV6LCBqZSB0ZSBsYWlzc2UsIGrigJlhaSBkZXMgdHJ1Y3Mgw6AgZmFpcmUgZGUgbW9uIGPDtHTDqS4gTWVyY2kgcG91ciBsZSBzaXRlIGhlaW4uPC9wPgogIDxidXR0b24gY2xhc3M9Im5vdGljZS1hY3Rpb24iIHR5cGU9ImJ1dHRvbiI+T2sgauKAmWFpIGNvbXByaXMsIGplIHN1aXMgbG91cmQ8L2J1dHRvbj4KPC9zZWN0aW9uPg==';
+      const bytes = Uint8Array.from(atob(markup), (character) => character.charCodeAt(0));
+      layer.innerHTML = new TextDecoder().decode(bytes);
+      layer.querySelector('.notice-action').addEventListener('click', dismissLayer);
+      layer.addEventListener('click', (event) => {
+        if (event.target === layer) {
+          dismissLayer();
+        }
+      });
+      document.body.appendChild(layer);
+    }
+
+    previousFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    layer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    layer.querySelector('.notice-action').focus();
+  };
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      dismissLayer();
+      buffer = '';
+      return;
+    }
+
+    if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) {
+      buffer = '';
+      return;
+    }
+
+    buffer = (buffer + event.key.toLowerCase()).slice(-target.length);
+
+    if (buffer === target) {
+      buffer = '';
+      showLayer();
+    }
+  });
 });
